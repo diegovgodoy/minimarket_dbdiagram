@@ -1,0 +1,35 @@
+Table Cliente {
+id_cliente int [pk, not null]
+nombre varchar(50)
+telefono varchar [unique] 
+
+}
+
+Table Factura{
+  id_factura int [pk, not null]
+  fecha date
+  total decimal(10,2)
+  id_cliente int [not null]
+}
+
+Table Detalle_Factura{
+  id int [pk,not null]
+  cantidad int
+  precio_unitario decimal(10,2)
+  id_factura int [not null]
+  id_producto int [not null]
+}
+
+Table Producto{
+  id_producto int [pk, not null]
+  nombre varchar(50)
+  precio decimal(10,2)
+
+}
+// Relacion de 1 a N  , N a 1
+Ref: Factura.id_cliente > Cliente.id_cliente
+// Relacion N a M
+Ref: Detalle_Factura.id_factura > Factura.id_factura
+Ref:Detalle_Factura.id_producto > Producto.id_producto
+
+
